@@ -1,9 +1,28 @@
 # K8sconnect Kubernetes Terraform Provider
 
-![Tests](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/test.yml/badge.svg)
-[![codecov](https://codecov.io/github/jmorris0x0/terraform-provider-k8sconnect/graph/badge.svg?token=8B1UTHRK71)](https://codecov.io/github/jmorris0x0/terraform-provider-k8sconnect)
-![Security](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/security.yml/badge.svg)
-![Release](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/release.yml/badge.svg)
+Bootstrap Kubernetes clusters and workloads in a single terraform apply. Surgical patching of existing resources. Multi-cluster support. Powered by Server-Side Apply with field management tracking
+
+![Tests](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/test.yml/badge.svg) [![codecov](https://codecov.io/github/jmorris0x0/terraform-provider-k8sconnect/graph/badge.svg?token=8B1UTHRK71)](https://codecov.io/github/jmorris0x0/terraform-provider-k8sconnect) ![Security](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/security.yml/badge.svg) ![Release](https://github.com/jmorris0x0/terraform-provider-k8sconnect/actions/workflows/release.yml/badge.svg)
+
+## Table of contents
+
+- [Why `k8sconnect`](#why-k8sconnect)
+- [Getting Started](#getting-started)
+- [Connection Methods](#connection-methods)
+- [Multi-Document YAML](#multi-document-yaml)
+- [Simple splitting: `yaml_split`](#simple-splitting-yamlsplit)
+- [Ordered by scope: `yaml_scoped`](#ordered-by-scope-yamlscoped)
+- [Surgical Patching](#surgical-patching)
+- [Wait for Resources and Use Status](#wait-for-resources-and-use-status)
+- [How It Works: SSA + Dry-Run = Predictable Infrastructure](#how-it-works-ssa--dry-run--predictable-infrastructure)
+- [Security Considerations 🔐](#security-considerations)
+- [Resources & Data Sources](#resources--data-sources)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [From Terraform Registry](#from-terraform-registry)
+- [Local Development](#local-development)
+
+---
 
 Bootstrap Kubernetes clusters and workloads in a **single `terraform apply`**. No two-phase deployments.
 
@@ -22,7 +41,6 @@ Bootstrap Kubernetes clusters and workloads in a **single `terraform apply`**. N
 | Typos and invalid fields              | ❌ Always out-of-date typed resources                                       | ✅ Dry-run + field validation makes typed resources obsolete                |
 | Surgical patches on managed resources | ❌ Import or take full ownership                                            | ✅ Patch EKS/GKE/Helm/operator resources                                    |
 | Wait timeout behavior                 | ⚠️ Taints resource, forces recreate on retry                                | ✅ Separate wait resource, retry in-place                                   |
-
 
 **Stop fighting [Terraform's provider model](https://news.ycombinator.com/item?id=27434363). Create clusters and bootstrap workloads in one apply.**
 
@@ -345,10 +363,9 @@ This provider combines Server-Side Apply field ownership tracking with server-si
 
 Connection credentials are stored in Terraform state. Mitigate by:
 - Using dynamic credentials (exec auth) instead of static tokens
-- Encrypting remote state (S3 + KMS, Terraform Cloud, etc.) 
+- Encrypting remote state (S3 + KMS, Terraform Cloud, etc.)
 
 *You should probably be doing these things regardless.*
-
 
 All `cluster` fields are marked sensitive and won't appear in logs or plan output.
 
@@ -401,9 +418,10 @@ make install
 
 ---
 
+## Contributing
+
+Open an issue before a large change.
+
 ## License
 
-Apache 2.0 - see [LICENSE](./LICENSE)
-
-This project is not affiliated with the Kubernetes project or CNCF.
-
+`Apache-2.0` — see [LICENSE](LICENSE), which is the original licence and has not been modified.

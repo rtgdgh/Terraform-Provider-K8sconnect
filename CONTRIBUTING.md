@@ -374,3 +374,7 @@ Include:
 By contributing to terraform-provider-k8sconnect, you agree that your contributions will be licensed under the Apache License 2.0.
 
 See [LICENSE](LICENSE) for details.
+
+## Maintainer
+
+This repository is maintained by [@rtgdgh](https://github.com/rtgdgh).
